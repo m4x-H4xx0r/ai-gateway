@@ -1,0 +1,13 @@
+# Secrets
+.env
+.env.*
+
+# Go
+/bin/
+/gateway
+*.test
+*.out
+
+# Logs and OS files
+*.log
+.DS_Store

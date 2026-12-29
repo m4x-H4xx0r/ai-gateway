@@ -1,0 +1,20 @@
+services:
+  gateway:
+    build: .
+    environment:
+      LISTEN_ADDR: 0.0.0.0:8080
+      PROVIDER_URL: http://mockprovider:9000
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      - mockprovider
+
+  mockprovider:
+    build:
+      context: .
+      args:
+        CMD: ./mockprovider
+    environment:
+      LISTEN_ADDR: 0.0.0.0:9000
+    ports:
+      - "127.0.0.1:9000:9000"
